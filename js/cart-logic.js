@@ -124,7 +124,11 @@ document.addEventListener('DOMContentLoaded', () => {
             let imageQuality = null;
 
             const file = window._pendingUploadFile || (imageInput && imageInput.files && imageInput.files[0]);
-            if (file) {
+            if (file && window._dizajnRad && window._dizajnRad.file === file) {
+                // Nas rad iz galerije (js/dizajn-galerija.js): original je vec na sajtu
+                imageUrl = window._dizajnRad.url;
+                imageQuality = 'naš rad: ' + window._dizajnRad.id;
+            } else if (file) {
                 try {
                     cartBtn.innerHTML = '<span class="ms">cloud_upload</span> Učitavam sliku (čekajte)...';
                     const up = await uploadBestQuality(file, label => {
