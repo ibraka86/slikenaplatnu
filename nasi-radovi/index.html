@@ -1168,6 +1168,9 @@
         if (e.key === 'ArrowRight') lbStep(1);
     });
 
+    // /nasi-radovi/?kat=pejzazi otvara odmah tu kolekciju (linkovi s početne)
+    const trazenaKat = new URLSearchParams(location.search).get('kat');
+    if (GALERIJA.some(c => c.slug === trazenaKat)) activeFilter = trazenaKat;
     renderTabs();
     renderGrid();
 </script>
