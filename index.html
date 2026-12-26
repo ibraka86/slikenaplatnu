@@ -216,7 +216,7 @@
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=add_photo_alternate,arrow_back,arrow_forward,auto_awesome_mosaic,call,chair,check_circle,chevron_left,chevron_right,close,cloud_upload,crop_square,delete,filter_frames,forest,format_paint,grid_view,home,info,local_florist,local_shipping,location_city,location_on,lock,mail,menu,palette,phone,photo_camera,send,shopping_basket,shopping_cart,sync,thumb_up,verified_user,warning&amp;display=block" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=add_photo_alternate,arrow_back,arrow_forward,auto_awesome_mosaic,call,chair,check_circle,chevron_left,chevron_right,close,cloud_upload,crop_square,delete,face,filter_frames,forest,format_paint,grid_view,home,info,landscape,local_florist,local_shipping,location_city,location_on,lock,mail,menu,mosque,palette,pets,phone,photo_camera,send,shopping_basket,shopping_cart,sync,thumb_up,verified_user,warning&amp;display=block" rel="stylesheet"/>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
@@ -658,6 +658,28 @@
             box-shadow: 0 4px 20px rgba(0,0,0,.15);
         }
 
+        .coll-panel > img {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; display: block;
+            transition: transform 1.2s cubic-bezier(.4,0,.2,1);
+        }
+        .coll-panel.active > img { transform: scale(1.03); }
+        .coll-panel { display: block; color: inherit; text-decoration: none; }
+        .coll-info { flex: 1; min-width: 0; }
+        .coll-cta {
+            display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+            font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+            color: #fff; padding: 10px 16px; border-radius: 999px;
+            background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35);
+            backdrop-filter: blur(8px);
+            opacity: 0; transform: translateX(20px);
+            transition: opacity .5s .3s, transform .5s .3s, background .2s;
+        }
+        .coll-panel.active .coll-cta { opacity: 1; transform: translateX(0); pointer-events: auto; }
+        .coll-panel.active:hover .coll-cta { background: var(--magenta); border-color: var(--magenta); }
+        .coll-panel:not(.active) .coll-cta { display: none; }
+        .coll-panel:focus-visible { outline: 3px solid var(--magenta); outline-offset: 2px; }
+
         .coll-panel.active {
             flex: 6;
             box-shadow: 0 12px 48px rgba(0,0,0,.25);
@@ -729,6 +751,10 @@
             .coll-selector { flex-direction: column; height: auto; gap: 6px; }
             .coll-panel { flex: none !important; height: 120px; transform: translateX(0) !important; opacity: 1 !important; }
             .coll-panel.active { height: 340px; }
+            .coll-label { padding: 18px 16px; }
+            .coll-name { font-size: 20px; white-space: normal; }
+            .coll-panel:not(.active) .coll-name { opacity: 1; transform: none; }
+            .coll-cta { font-size: 0; gap: 0; padding: 0; width: 44px; height: 44px; justify-content: center; }
             .coll-panel::before { display: none; }
         }
 
@@ -1344,7 +1370,7 @@
                 <span class="label">Kolekcije</span>
                 <h2 class="display coll-title">Otkrijte<br><em class="text-grad">naš svijet.</em></h2>
             </div>
-            <a href="#" class="view-all">
+            <a href="nasi-radovi/" class="view-all">
                 Sve kolekcije
                 <span class="ms" style="font-size:16px">arrow_forward</span>
             </a>
@@ -1352,69 +1378,88 @@
 
         <div class="coll-selector" id="collSelector">
 
-            <div class="coll-panel active"
-                 style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJflmm3q7lNwadgbUs8evTtOCxawsOBvfNpcrnybXcYrBJ0VKVq3O8FSyhd0GRylLC7oRvF43Nurr0HumOxSQmxgaQdhUWSS5CGA6VN0C_hN3Nlyp_X8PGxVE6ozgQYwut547jEVvjQireCij9xB74DThWGVMml7_sc0zsG7aZHjwirDFOKvIK1mtzZTV8otlT9TJagpYELtrzP-Z9V-CIIY_ViHyzouEQISFq4ALow_KonEzzCHIXiBeipXh0ZUXFkfksL6ht6-E')">
+            <a class="coll-panel active" href="nasi-radovi/?kat=bosna-i-hercegovina">
+                <img src="images/kolekcije/bosna-i-hercegovina.jpg" alt="Bosna i Hercegovina - slike na platnu" loading="lazy" decoding="async" style="object-position:center 55%">
                 <div class="coll-shadow"></div>
                 <div class="coll-label">
-                    <div class="coll-icon"><span class="ms" style="font-size:20px">forest</span></div>
+                    <div class="coll-icon"><span class="ms" style="font-size:20px">mosque</span></div>
                     <div class="coll-info">
-                        <div class="coll-name">Priroda</div>
-                        <div class="coll-tag">Najpopularnije</div>
+                        <div class="coll-name">Bosna i Hercegovina</div>
+                        <div class="coll-tag" data-kat="bosna-i-hercegovina">Kolekcija</div>
                     </div>
+                    <span class="coll-cta">Pogledaj <span class="ms" style="font-size:16px">arrow_forward</span></span>
                 </div>
-            </div>
+            </a>
 
-            <div class="coll-panel"
-                 style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvTt1cOcqEvrZAwrJ42XTsSKvNPT2IQpbKeh7q-ZiL8fb3rr7tDMAE4rLkA_L2H6rVpk5iYXxHH2FGj0DBP66bJnv63hn5sffpXQ3nD0o53skpE8a1FJqn76yIcOHKI64Ag3B6eUFRr2hhSZPh3OIA8oFRqvDRaWdQ4bNYXaRPE8BDaA1t6jhDITcWOXX_PEe0vD0sDdi7vlhpm3Qt6ui9Fc-STWoW48ja-HZLcR5o8NAyPxgG3FZm-TM_4UmcBDEJAneDsnr7Tlc')">
+            <a class="coll-panel" href="nasi-radovi/?kat=pejzazi">
+                <img src="images/kolekcije/pejzazi.jpg" alt="Pejzaži - slike na platnu" loading="lazy" decoding="async" style="object-position:center">
+                <div class="coll-shadow"></div>
+                <div class="coll-label">
+                    <div class="coll-icon"><span class="ms" style="font-size:20px">landscape</span></div>
+                    <div class="coll-info">
+                        <div class="coll-name">Pejzaži</div>
+                        <div class="coll-tag" data-kat="pejzazi">Kolekcija</div>
+                    </div>
+                    <span class="coll-cta">Pogledaj <span class="ms" style="font-size:16px">arrow_forward</span></span>
+                </div>
+            </a>
+
+            <a class="coll-panel" href="nasi-radovi/?kat=apstrakcija">
+                <img src="images/kolekcije/apstrakcija.jpg" alt="Apstrakcija i Mramor - slike na platnu" loading="lazy" decoding="async" style="object-position:center">
                 <div class="coll-shadow"></div>
                 <div class="coll-label">
                     <div class="coll-icon"><span class="ms" style="font-size:20px">palette</span></div>
                     <div class="coll-info">
-                        <div class="coll-name">Apstrakcija</div>
-                        <div class="coll-tag">Moderna umjetnost</div>
+                        <div class="coll-name">Apstrakcija i Mramor</div>
+                        <div class="coll-tag" data-kat="apstrakcija">Kolekcija</div>
                     </div>
+                    <span class="coll-cta">Pogledaj <span class="ms" style="font-size:16px">arrow_forward</span></span>
                 </div>
-            </div>
+            </a>
 
-            <div class="coll-panel"
-                 style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuDRZ0rBsky3hTD37gqzAdlCiJua4_E4SpMmmcvKYUaIUMdpOOJDbnXnPxarNQ4AnPDLI7y6ois2Jv7lap8ixme33Im17BPC3PVwp6Y5Ol6i-q7WMlUNQGMCynVjkyftJuCEDuKwShvQAz829J9o0qY7mcsnhj4-IxlI5K93bRV1BJEQQYgALI3HeUF_JinawBL0WNFHsABkMyhzldBQxoOfXZr06nI2n-PwwfrzLLcJybTA7KvVL5nSnSaj5U0BYEhEhBJjmuZLpdU')">
+            <a class="coll-panel" href="nasi-radovi/?kat=zivotinje">
+                <img src="images/kolekcije/zivotinje.jpg" alt="Životinje - slike na platnu" loading="lazy" decoding="async" style="object-position:center 40%">
                 <div class="coll-shadow"></div>
                 <div class="coll-label">
-                    <div class="coll-icon"><span class="ms" style="font-size:20px">location_city</span></div>
+                    <div class="coll-icon"><span class="ms" style="font-size:20px">pets</span></div>
                     <div class="coll-info">
-                        <div class="coll-name">Urbani Pejzaži</div>
-                        <div class="coll-tag">Gradska arhitektura</div>
+                        <div class="coll-name">Životinje</div>
+                        <div class="coll-tag" data-kat="zivotinje">Kolekcija</div>
                     </div>
+                    <span class="coll-cta">Pogledaj <span class="ms" style="font-size:16px">arrow_forward</span></span>
                 </div>
-            </div>
+            </a>
 
-            <div class="coll-panel"
-                 style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJflmm3q7lNwadgbUs8evTtOCxawsOBvfNpcrnybXcYrBJ0VKVq3O8FSyhd0GRylLC7oRvF43Nurr0HumOxSQmxgaQdhUWSS5CGA6VN0C_hN3Nlyp_X8PGxVE6ozgQYwut547jEVvjQireCij9xB74DThWGVMml7_sc0zsG7aZHjwirDFOKvIK1mtzZTV8otlT9TJagpYELtrzP-Z9V-CIIY_ViHyzouEQISFq4ALow_KonEzzCHIXiBeipXh0ZUXFkfksL6ht6-E');background-position:center 70%">
+            <a class="coll-panel" href="nasi-radovi/?kat=cvijece">
+                <img src="images/kolekcije/cvijece.jpg" alt="Cvijeće - slike na platnu" loading="lazy" decoding="async" style="object-position:center">
                 <div class="coll-shadow"></div>
                 <div class="coll-label">
                     <div class="coll-icon"><span class="ms" style="font-size:20px">local_florist</span></div>
                     <div class="coll-info">
-                        <div class="coll-name">Botanika</div>
-                        <div class="coll-tag">Biljni motivi</div>
+                        <div class="coll-name">Cvijeće</div>
+                        <div class="coll-tag" data-kat="cvijece">Kolekcija</div>
                     </div>
+                    <span class="coll-cta">Pogledaj <span class="ms" style="font-size:16px">arrow_forward</span></span>
                 </div>
-            </div>
+            </a>
 
-            <div class="coll-panel"
-                 style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvTt1cOcqEvrZAwrJ42XTsSKvNPT2IQpbKeh7q-ZiL8fb3rr7tDMAE4rLkA_L2H6rVpk5iYXxHH2FGj0DBP66bJnv63hn5sffpXQ3nD0o53skpE8a1FJqn76yIcOHKI64Ag3B6eUFRr2hhSZPh3OIA8oFRqvDRaWdQ4bNYXaRPE8BDaA1t6jhDITcWOXX_PEe0vD0sDdi7vlhpm3Qt6ui9Fc-STWoW48ja-HZLcR5o8NAyPxgG3FZm-TM_4UmcBDEJAneDsnr7Tlc');background-position:center 30%">
+            <a class="coll-panel" href="nasi-radovi/?kat=portreti">
+                <img src="images/kolekcije/portreti.jpg" alt="Portreti - slike na platnu" loading="lazy" decoding="async" style="object-position:center 25%">
                 <div class="coll-shadow"></div>
                 <div class="coll-label">
-                    <div class="coll-icon"><span class="ms" style="font-size:20px">crop_square</span></div>
+                    <div class="coll-icon"><span class="ms" style="font-size:20px">face</span></div>
                     <div class="coll-info">
-                        <div class="coll-name">Minimalizam</div>
-                        <div class="coll-tag">Čiste forme</div>
+                        <div class="coll-name">Portreti</div>
+                        <div class="coll-tag" data-kat="portreti">Kolekcija</div>
                     </div>
+                    <span class="coll-cta">Pogledaj <span class="ms" style="font-size:16px">arrow_forward</span></span>
                 </div>
-            </div>
+            </a>
 
         </div>
     </div>
 </section>
+<script src="nasi-radovi/galerija/radovi.js"></script>
 
 <div class="grad-bar"></div>
 
@@ -2166,11 +2211,23 @@
         }
     });
 
+    // Prvi klik (dodir) otvara panel, klik na otvoreni vodi u tu kolekciju
+    // galerije. Na računaru se panel otvara već na prelaz mišem.
+    const activate = panel => {
+        panels.forEach(p => p.classList.remove('active'));
+        panel.classList.add('active');
+    };
+    const canHover = window.matchMedia('(hover: hover)').matches;
     panels.forEach(panel => {
-        panel.addEventListener('click', () => {
-            panels.forEach(p => p.classList.remove('active'));
-            panel.classList.add('active');
+        if (canHover) panel.addEventListener('mouseenter', () => activate(panel));
+        panel.addEventListener('click', e => {
+            if (!panel.classList.contains('active')) { e.preventDefault(); activate(panel); }
         });
+    });
+    // Broj radova po kolekciji iz istog spiska koji koristi galerija
+    if (window.MOCKUPI) document.querySelectorAll('.coll-tag[data-kat]').forEach(t => {
+        const n = (window.MOCKUPI[t.dataset.kat] || []).length;
+        if (n) t.textContent = n + ' radova';
     });
 
     // ── Hero Video: pusti jednom i stani na obojenom platnu ──
