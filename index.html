@@ -678,14 +678,14 @@
         .coll-cta {
             display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
             font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
-            color: #fff; padding: 10px 16px; border-radius: 999px;
-            background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35);
-            backdrop-filter: blur(8px);
+            color: #fff; padding: 10px 18px; border-radius: 999px;
+            background: var(--magenta); border: 1px solid var(--magenta);
+            box-shadow: 0 6px 20px rgba(233, 30, 140, .35);
             opacity: 0; transform: translateX(20px);
-            transition: opacity .5s .3s, transform .5s .3s, background .2s;
+            transition: opacity .5s .3s, transform .5s .3s, background .2s, box-shadow .2s;
         }
         .coll-panel.active .coll-cta { opacity: 1; transform: translateX(0); pointer-events: auto; }
-        .coll-panel.active:hover .coll-cta { background: var(--magenta); border-color: var(--magenta); }
+        .coll-panel.active:hover .coll-cta { background: #C2146F; border-color: #C2146F; box-shadow: 0 8px 26px rgba(233, 30, 140, .5); }
         .coll-panel:not(.active) .coll-cta { display: none; }
         .coll-panel:focus-visible { outline: 3px solid var(--magenta); outline-offset: 2px; }
 
