@@ -9,7 +9,8 @@
  * nas original i oznaka rada, umjesto uploada na ImgBB.
  */
 (function () {
-    const ROOT = '../../';
+    const isCatalog = !!document.querySelector('.catalog-grid') && !document.getElementById('imageUpload');
+    const ROOT = isCatalog ? '../' : '../../';
     const STARI = 'Naši dizajni';
     let podaci = null, aktivna = 'sve';
 
@@ -30,7 +31,7 @@
         const radovi = [];
         (window.GALERIJA || []).forEach(k => (window.MOCKUPI[k.slug] || []).forEach(i => {
             const nn = String(i).padStart(2, '0'), g = 'nasi-radovi/galerija/' + k.slug;
-            radovi.push({ kat: k.label, id: k.label + ' ' + nn,
+            radovi.push({ key: k.slug + '/' + nn, kat: k.label, id: k.label + ' ' + nn,
                           thumb: ROOT + g + '/thumb/' + nn + '.jpg', full: g + '/full/' + nn + '.jpg',
                           ime: 'slikenaplatnu-' + k.slug + '-' + nn + '.jpg' });
         }));
@@ -60,9 +61,16 @@
         .dz-rad:hover,.dz-rad:focus-visible{border-color:var(--magenta,#E91E8C);outline:none}
         .dz-rad.ucitava::after{content:'Učitavam…';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.8);font-size:14px;color:#1a1a1a}
         .dz-greska{color:#c0392b;font-size:14px;margin-top:12px}
+        .dz-traka{display:flex;align-items:center;gap:20px;padding:16px 20px;margin:0 auto 36px;max-width:820px;background:#FAF8F3;border:1px solid #E3E1DB;border-radius:8px}
+        .dz-traka img{width:84px;height:84px;object-fit:cover;border-radius:6px;flex:none;background:#eee}
+        .dz-traka p{margin:0;font:400 15px/1.55 'Schibsted Grotesk',sans-serif;color:#3D3D3D}
+        .dz-traka strong{display:block;font-size:17px;color:#1A1A1A;margin-bottom:2px}
+        .dz-traka a{color:#E91E8C;font-weight:500;text-decoration:none;margin-left:8px;white-space:nowrap}
+        .dz-traka a:hover{text-decoration:underline}
         @media(max-width:768px){.design-modal{padding:12px!important}.design-modal-content{padding:56px 16px 20px!important;max-height:90vh!important}
           .design-modal-content h2{font-size:28px!important;margin:0}.dz-uvod{margin:6px 0 12px}
-          .dz-mreza{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dz-tabovi{top:-56px}}`;
+          .dz-mreza{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dz-tabovi{top:-56px}
+          .dz-traka{gap:14px;padding:14px}.dz-traka img{width:64px;height:64px}}`;
         document.head.appendChild(st);
     }
 
@@ -85,13 +93,14 @@
     }
 
     async function izaberi(r, btn, grid) {
-        const greska = grid.querySelector('.dz-greska');
-        btn.classList.add('ucitava');
+        const greska = grid && grid.querySelector('.dz-greska');
+        if (btn) btn.classList.add('ucitava');
         try {
             const res = await fetch(ROOT + r.full);
             if (!res.ok) throw new Error(res.status);
             const file = new File([await res.blob()], r.ime, { type: 'image/jpeg' });
             const input = document.getElementById('imageUpload');
+            if (!input) return;
             const dt = new DataTransfer(); dt.items.add(file);
             input.files = dt.files;
             input.dispatchEvent(new Event('change', { bubbles: true }));
@@ -99,10 +108,12 @@
             window._dizajnRad = { file, id: r.id, url: new URL('/' + r.full, location.origin).href };
             zatvori();
         } catch (e) {
-            greska.hidden = false;
-            greska.textContent = 'Ovaj rad se nije učitao. Pokušajte ponovo ili izaberite drugi.';
+            if (greska) {
+                greska.hidden = false;
+                greska.textContent = 'Ovaj rad se nije učitao. Pokušajte ponovo ili izaberite drugi.';
+            }
         } finally {
-            btn.classList.remove('ucitava');
+            if (btn) btn.classList.remove('ucitava');
         }
     }
 
@@ -140,4 +151,36 @@
         const f = e.target.files && e.target.files[0];
         if (window._dizajnRad && f !== window._dizajnRad.file) window._dizajnRad = null;
     }, true);
+
+    // Prenos odabranog motiva iz galerije (/nasi-radovi/ -> /kreiraj-sliku/?rad=... -> /kreiraj-sliku/<format>/?rad=...)
+    async function primijeniRadIzUrl() {
+        const param = new URLSearchParams(location.search).get('rad');
+        if (!param) return;
+        await ucitajPodatke();
+        const r = podaci.radovi.find(x => x.key === param);
+        if (!r) return;
+
+        if (isCatalog) {
+            stil();
+            const kat = document.querySelector('.catalog-grid');
+            if (!kat) return;
+            kat.querySelectorAll('a.product-card').forEach(a => {
+                const href = a.getAttribute('href');
+                if (href && !href.includes('?rad=')) a.setAttribute('href', href + '?rad=' + encodeURIComponent(r.key));
+            });
+            const traka = document.createElement('div');
+            traka.className = 'dz-traka';
+            traka.innerHTML = `<img src="${r.thumb}" alt="${r.id}" width="84" height="84">` +
+                `<p><strong>Odabrani motiv: ${r.id}</strong>Izaberite format ispod — slika će vas odmah čekati postavljena na platnu.` +
+                `<a href="../nasi-radovi/">Promijeni motiv</a></p>`;
+            kat.before(traka);
+            return;
+        }
+
+        if (document.getElementById('imageUpload')) {
+            await izaberi(r, null, null);
+        }
+    }
+
+    window.addEventListener('load', primijeniRadIzUrl);
 })();

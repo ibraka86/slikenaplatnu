@@ -413,21 +413,21 @@
         .footer-grad { height: 2px; background: var(--grad-full); margin-bottom: 72px; }
         .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 72px; }
         .footer-brand-name { font-family: 'Newsreader', serif; font-weight: 300; font-size: 20px; color: #fff; letter-spacing: .02em; display: block; margin-bottom: 14px; }
-        .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.38); max-width: 240px; }
+        .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.72); max-width: 240px; }
         .footer-contact { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
         .footer-contact a {
             display: flex; align-items: center; gap: 8px;
-            font-size: 14px; color: rgba(255,255,255,.55);
+            font-size: 14px; color: rgba(255,255,255,.80);
             text-decoration: none; transition: color .2s;
         }
         .footer-contact a:hover { color: #fff; }
         .footer-contact .ms { font-size: 18px; color: #FF8F00; }
-        .footer-col-title { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.28); display: block; margin-bottom: 24px; }
+        .footer-col-title { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.68); display: block; margin-bottom: 24px; }
         .footer-links { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-        .footer-links a { font-size: 14px; color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+        .footer-links a { font-size: 14px; color: rgba(255,255,255,.80); text-decoration: none; transition: color .2s; }
         .footer-links a:hover { color: #fff; }
         .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-        .footer-copy { font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.25); }
+        .footer-copy { font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.65); }
         @media(max-width:1024px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
         @media(max-width:768px){ .footer-inner { padding: 0 24px; } .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; text-align: center; } }
 
@@ -574,6 +574,41 @@
             .popup-btn-call, .popup-btn-home { justify-content: center; }
         }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://slikenaplatnu.ba/"},
+            {"@type": "ListItem", "position": 2, "name": "Kontakt", "item": "https://slikenaplatnu.ba/kontakt/"}
+          ]
+        },
+        {
+          "@type": "ContactPage",
+          "name": "Kontakt – Slike na platnu Sarajevo",
+          "url": "https://slikenaplatnu.ba/kontakt/",
+          "inLanguage": "bs",
+          "mainEntity": {
+            "@type": "LocalBusiness",
+            "name": "Slike na Platnu",
+            "telephone": "+387603558633",
+            "email": "info@slikenaplatnu.ba",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Novopazarska 65",
+              "postalCode": "71000",
+              "addressLocality": "Sarajevo",
+              "addressCountry": "BA"
+            },
+            "geo": {"@type": "GeoCoordinates", "latitude": 43.8466, "longitude": 18.3955},
+            "openingHours": "Mo-Fr 09:00-17:00"
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
 <noscript><style>.rv { opacity: 1 !important; transform: none !important; }</style></noscript>
@@ -624,7 +659,7 @@
                 </svg>
             </div>
 
-            <h2>Hvala na kontaktu!</h2>
+            <p class="display" style="font-size:32px;margin-bottom:12px;">Hvala na kontaktu!</p>
             <p>
                 Vaša poruka je uspješno poslana.<br>
                 Javit ćemo vam se u roku od <strong>48 sati</strong>.<br>
@@ -660,7 +695,7 @@
                  alt="Slike na Platnu Logo"
                  style="position:absolute;top:0px;left:-6px;width:105px;height:auto;object-fit:contain;transform:rotate(12deg) translateY(8px);z-index:60;transition:transform .5s ease;"
                  onmouseover="this.style.transform='rotate(0deg) translateY(2px) scale(1.05)'"
-                 onmouseout="this.style.transform='rotate(12deg) translateY(8px)'"/>
+                 onmouseout="this.style.transform='rotate(12deg) translateY(8px)'" width="511" height="489" decoding="async"/>
         </a>
 
         <nav class="site-nav">
@@ -724,6 +759,7 @@
 </script>
 
 <!-- ═══════════════════════ HERO ════════════════════════ -->
+<main>
 <section class="hero-section" style="padding: 140px 0 56px; min-height: auto; text-align: center; background: #F7F2F8;">
     <div class="blobs" aria-hidden="true">
         <div class="b" style="top:10%;left:20%;width:150px;height:150px;background:#E91E8C;opacity:.15;filter:blur(20px);"></div>
@@ -732,7 +768,7 @@
     <div class="container" style="position: relative; z-index: 1;">
         <span class="label">Korisnička podrška</span>
         <h1 class="display hero-title" style="font-size: clamp(48px, 5vw, 72px); margin-bottom: 24px;">
-            Stupite u <br><em class="text-grad">kontakt.</em>
+            Kontakt – slike na platnu <br><em class="text-grad">Sarajevo.</em>
         </h1>
         <p class="hero-body" style="font-size: 18px; line-height: 1.8; color: var(--mute); max-width: 600px; margin: 0 auto;">
             Imate pitanje, specifičan format na umu ili jednostavno želite stručan savjet? Naš tim vam je na raspolaganju.
@@ -749,7 +785,7 @@
 
             <!-- Kontakt Info -->
             <div class="contact-form rv" style="padding: 20px 0;">
-                <h3 class="display" style="font-size: 32px; margin-bottom: 16px;">Pošaljite poruku</h3>
+                <h2 class="display" style="font-size: 32px; margin-bottom: 16px;">Pošaljite poruku</h2>
                 <p style="color: var(--ink-soft); margin-bottom: 32px; line-height: 1.6;">Popunite formu ispod i naš tim će vam odgovoriti u najkraćem mogućem roku.</p>
 
                 <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
@@ -757,19 +793,19 @@
                     <input type="hidden" name="access_key" value="f54289be-6926-484a-92d3-a1fadd04c694">
                     <input type="hidden" name="subject" value="Novi upit – Slike na Platnu">
                     <input type="hidden" name="redirect" value="false">
-                    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+                    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" tabindex="-1">
 
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 20px;">
                         <div>
                             <label style="display: block; font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; margin-bottom: 8px; color: var(--ink); font-weight: 500;">Ime i prezime</label>
-                            <input type="text" name="name" placeholder="Petar Petrović" required
+                            <input type="text" id="contactName" name="name" aria-label="Vaše ime i prezime" placeholder="Petar Petrović" required
                                 style="width: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-family: 'Newsreader', serif; font-size: 16px; transition: border-color 0.3s, box-shadow 0.3s; outline: none;"
                                 onfocus="this.style.borderColor='#E91E8C'; this.style.boxShadow='0 0 0 4px rgba(233,30,140,0.1)';"
                                 onblur="this.style.borderColor='var(--line)'; this.style.boxShadow='none';">
                         </div>
                         <div>
                             <label style="display: block; font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; margin-bottom: 8px; color: var(--ink); font-weight: 500;">Email adresa</label>
-                            <input type="email" name="email" placeholder="vas@email.com" required
+                            <input type="email" id="contactEmail" name="email" aria-label="Vaša email adresa" placeholder="vas@email.com" required
                                 style="width: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-family: 'Newsreader', serif; font-size: 16px; transition: border-color 0.3s, box-shadow 0.3s; outline: none;"
                                 onfocus="this.style.borderColor='#E91E8C'; this.style.boxShadow='0 0 0 4px rgba(233,30,140,0.1)';"
                                 onblur="this.style.borderColor='var(--line)'; this.style.boxShadow='none';">
@@ -778,7 +814,7 @@
 
                     <div style="margin-bottom: 20px;">
                         <label style="display: block; font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; margin-bottom: 8px; color: var(--ink); font-weight: 500;">Naslov poruke (opciono)</label>
-                        <input type="text" name="subject_custom" placeholder="Npr. Upit za izradu triptiha"
+                        <input type="text" id="contactSubject" name="subject_custom" aria-label="Naslov poruke" placeholder="Npr. Upit za izradu triptiha"
                             style="width: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-family: 'Newsreader', serif; font-size: 16px; transition: border-color 0.3s, box-shadow 0.3s; outline: none;"
                             onfocus="this.style.borderColor='#1565C0'; this.style.boxShadow='0 0 0 4px rgba(21,101,192,0.1)';"
                             onblur="this.style.borderColor='var(--line)'; this.style.boxShadow='none';">
@@ -786,7 +822,7 @@
 
                     <div style="margin-bottom: 32px;">
                         <label style="display: block; font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; margin-bottom: 8px; color: var(--ink); font-weight: 500;">Vaša poruka</label>
-                        <textarea name="message" required rows="5" placeholder="Napišite vašu poruku ovdje..."
+                        <textarea id="contactMessage" name="message" aria-label="Tekst poruke" required rows="5" placeholder="Napišite vašu poruku ovdje..."
                             style="width: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-family: 'Newsreader', serif; font-size: 16px; transition: border-color 0.3s, box-shadow 0.3s; outline: none; resize: vertical;"
                             onfocus="this.style.borderColor='#E91E8C'; this.style.boxShadow='0 0 0 4px rgba(233,30,140,0.1)';"
                             onblur="this.style.borderColor='var(--line)'; this.style.boxShadow='none';"></textarea>
@@ -801,7 +837,7 @@
 
             <!-- Forma -->
             <div class="contact-info rv" style="padding: 48px; background: #F7F2F8; border-radius: 16px; border: 1px solid rgba(233,30,140,0.1);">
-                <h3 class="display" style="font-size: 32px; margin-bottom: 40px;">Informacije</h3>
+                <h2 class="display" style="font-size: 32px; margin-bottom: 40px;">Informacije</h2>
 
                 <div style="margin-bottom: 32px; display: flex; align-items: flex-start; gap: 16px;">
                     <span class="ms" style="color: #E91E8C; font-size: 28px;">location_on</span>
@@ -827,14 +863,10 @@
                     </div>
                 </div>
 
-                <h4 style="font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--mute); margin-bottom: 16px;">Pratite nas</h4>
+                <h3 style="font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--mute); margin-bottom: 16px;">Brzi kontakt</h3>
                 <div style="display: flex; gap: 16px;">
-                    <a href="#" aria-label="Instagram" style="width: 48px; height: 48px; border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); transition: all 0.3s; color: var(--ink);" onmouseover="this.style.borderColor='#E91E8C'; this.style.color='#E91E8C'; this.style.transform='translateY(-3px)';" onmouseout="this.style.borderColor='var(--line)'; this.style.color='var(--ink)'; this.style.transform='translateY(0)';">
-                        <span class="ms">photo_camera</span>
-                    </a>
-                    <a href="#" aria-label="Facebook" style="width: 48px; height: 48px; border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); transition: all 0.3s; color: var(--ink);" onmouseover="this.style.borderColor='#1565C0'; this.style.color='#1565C0'; this.style.transform='translateY(-3px)';" onmouseout="this.style.borderColor='var(--line)'; this.style.color='var(--ink)'; this.style.transform='translateY(0)';">
-                        <span class="ms">thumb_up</span>
-                    </a>
+                    <a href="https://wa.me/387603558633" target="_blank" rel="noopener" aria-label="Pišite nam na WhatsApp" title="WhatsApp: +387 603 558 633" style="width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;transition:all .2s;"><span class="ms">call</span></a>
+                        <a href="mailto:info@slikenaplatnu.ba" aria-label="Pošaljite email" title="Email: info@slikenaplatnu.ba" style="width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;transition:all .2s;"><span class="ms">mail</span></a>
                 </div>
             </div>
 
@@ -843,6 +875,8 @@
 </section>
 
 <!-- ═══════════════════════ FOOTER ══════════════════════ -->
+</main>
+
 <footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-grad"></div>
@@ -850,7 +884,7 @@
             <div>
                 <img src="../logo1.png"
                      alt="Slike na Platnu Logo"
-                     style="width:100px;height:auto;display:block;margin-bottom:18px;filter:brightness(0) invert(1);"/>
+                     style="width:100px;height:auto;display:block;margin-bottom:18px;filter:brightness(0) invert(1);" width="511" height="489" loading="lazy" decoding="async"/>
                 <p class="footer-tagline">Pretvaramo vaše zidove u kurirane galerije pomoću premium štampe na platnu.</p>
                 <div class="footer-contact">
                     <a href="tel:+387603558633"><span class="ms">phone</span>+387 603 558 633</a>
@@ -933,7 +967,8 @@
         function placeImg(container, sizePx, opacity, left, top, rotate, clr) {
             const CLR = { magenta:'sepia(1) saturate(8) hue-rotate(280deg)', crimson:'sepia(1) saturate(7) hue-rotate(318deg)', amber:'sepia(1) saturate(6) hue-rotate(348deg)', violet:'sepia(1) saturate(8) hue-rotate(228deg)', cobalt:'sepia(1) saturate(7) hue-rotate(168deg)', teal:'sepia(1) saturate(7) hue-rotate(133deg)' };
             const img = document.createElement('img');
-            img.src = 'piant.png';
+            img.src = '../piant.webp';
+            img.loading = 'lazy'; img.decoding = 'async'; img.width = 720; img.height = 480;
             img.style.cssText = `position:absolute;left:${left};top:${top};width:${sizePx}px;height:auto;transform:rotate(${rotate}deg);mix-blend-mode:screen;opacity:${opacity};pointer-events:none;filter:${CLR[clr]||''};`;
             container.appendChild(img);
         }

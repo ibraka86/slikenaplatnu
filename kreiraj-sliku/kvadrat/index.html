@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Kvadratna slika na platnu – canvas print | slikenaplatnu.ba</title>
-    <meta name="description" content="Kvadratna slika na platnu – canvas print od 30×30 do 100×100 cm. Vlastita fotografija ili naš dizajn. Dostava po cijeloj BiH."/>
+    <meta name="description" content="Kvadratna slika na platnu – canvas print od 30×30 do 80×80 cm. Vlastita fotografija ili naš dizajn. Dostava po cijeloj BiH."/>
     <meta name="robots" content="index, follow"/>
     <link rel="canonical" href="https://slikenaplatnu.ba/kreiraj-sliku/kvadrat/"/>
     <meta property="og:type" content="website"/>
@@ -196,7 +196,7 @@
 
         .preview-area {
             width: 100%; aspect-ratio: 1/1; position: relative; overflow: hidden;
-            background-image: url('room_mockup.png'); background-size: cover; background-position: center;
+            background-image: url('../room-mockup.webp'); background-size: cover; background-position: center;
         }
 
         /* SQUARE CANVAS */
@@ -307,21 +307,21 @@
         .footer-inner { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
         .footer-grad { height: 2px; background: var(--grad-full); margin-bottom: 72px; }
         .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 72px; }
-        .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.38); max-width: 240px; }
+        .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.72); max-width: 240px; }
         .footer-contact { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
         .footer-contact a {
             display: flex; align-items: center; gap: 8px;
-            font-size: 14px; color: rgba(255,255,255,.55);
+            font-size: 14px; color: rgba(255,255,255,.80);
             text-decoration: none; transition: color .2s;
         }
         .footer-contact a:hover { color: #fff; }
         .footer-contact .ms { font-size: 18px; color: #FF8F00; }
-        .footer-col-title { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.28); display: block; margin-bottom: 24px; }
+        .footer-col-title { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.68); display: block; margin-bottom: 24px; }
         .footer-links { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-        .footer-links a { font-size: 14px; color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+        .footer-links a { font-size: 14px; color: rgba(255,255,255,.80); text-decoration: none; transition: color .2s; }
         .footer-links a:hover { color: #fff; }
         .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-        .footer-copy { font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.25); }
+        .footer-copy { font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.65); }
         @media(max-width:1024px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
         @media(max-width:768px){ .footer-inner { padding: 0 24px; } .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; text-align: center; } }
 
@@ -417,7 +417,7 @@
       "@type": "Product",
       "name": "Kvadratna slika na platnu",
       "description": "Kvadrat je najmirniji format - nema dominantnog smjera, pa oko ne vuče ni u širinu ni u visinu. Zbog toga dobro funkcioniše i sam i u grupi sa drugim kvadratima.",
-      "image": "https://slikenaplatnu.ba/og-image.jpg",
+      "image": "https://slikenaplatnu.ba/KVADRATNA-300x229.jpg",
       "brand": {
         "@type": "Brand",
         "name": "Slike na Platnu"
@@ -426,15 +426,13 @@
       "material": "Canvas platno na drvenom blind ramu",
       "url": "https://slikenaplatnu.ba/kreiraj-sliku/kvadrat/",
       "offers": {
-        "@type": "Offer",
-        "url": "https://slikenaplatnu.ba/kreiraj-sliku/kvadrat/",
-        "price": "95",
+        "@type": "AggregateOffer",
         "priceCurrency": "BAM",
+        "lowPrice": "85",
+        "highPrice": "150",
+        "offerCount": 5,
         "availability": "https://schema.org/InStock",
-        "itemCondition": "https://schema.org/NewCondition",
-        "seller": {
-          "@id": "https://slikenaplatnu.ba/#organization"
-        }
+        "url": "https://slikenaplatnu.ba/kreiraj-sliku/kvadrat/"
       }
     },
     {
@@ -468,7 +466,7 @@
     }
   ]
 }
-    </script>
+</script>
 
 </head>
 <body>
@@ -480,7 +478,7 @@
                  alt="Slike na Platnu Logo"
                  style="position:absolute;top:0px;left:-6px;width:105px;height:auto;object-fit:contain;transform:rotate(12deg) translateY(8px);z-index:60;transition:transform .5s ease;"
                  onmouseover="this.style.transform='rotate(0deg) translateY(2px) scale(1.05)'"
-                 onmouseout="this.style.transform='rotate(12deg) translateY(8px)'"/>
+                 onmouseout="this.style.transform='rotate(12deg) translateY(8px)'" width="511" height="489" decoding="async"/>
         </a>
 
         <nav class="site-nav">
@@ -544,6 +542,7 @@
 </script>
 
 <div class="grad-bar"></div>
+<main>
 
 <section class="product-section">
     <div class="container">
@@ -572,10 +571,10 @@
             </div>
 
             <div class="controls-area">
-                <input type="file" id="imageUpload" style="display: none;" accept="image/*">
+                <input type="file" id="imageUpload" aria-label="Učitaj vlastitu fotografiju" style="display: none;" accept="image/*">
                 <div class="options-group">
                     <label class="options-group-title">Dimenzija (cm)</label>
-                    <select class="select-box" id="sizeSelect">
+                    <select class="select-box" id="sizeSelect" aria-label="Izaberi dimenziju slike">
                         <option value="30x30" data-price="85" data-frame="25">30x30 cm</option>
                         <option value="40x40" data-price="95" selected data-frame="35">40x40 cm</option>
                         <option value="50x50" data-price="105" data-frame="45">50x50 cm</option>
@@ -585,7 +584,7 @@
                 </div>
                 <div class="options-group">
                     <label class="options-group-title" style="font-weight:600; font-size:12px; text-transform:uppercase; margin-bottom:8px; display:block;">Dodatni ukrasni ram</label>
-                    <select class="select-box" id="depthSelect">
+                    <select class="select-box" id="depthSelect" aria-label="Izaberi ukrasni ram">
                         <option value="none" data-frame-opt="0" selected>Bez dodatnog ukrasnog rama (samo standardni drveni ram)</option>
                         <option value="bijeli" data-frame-opt="1">Bijeli ukrasni ram</option>
                         <option value="crni" data-frame-opt="1">Crni ukrasni ram</option>
@@ -607,7 +606,7 @@
 
 <div class="design-modal" id="designModal">
     <div class="design-modal-content">
-        <button class="close-modal" id="btnCloseModal"><span class="ms" style="font-size:32px;">close</span></button>
+        <button class="close-modal" id="btnCloseModal" aria-label="Zatvori galeriju dizajna"><span class="ms" style="font-size:32px;">close</span></button>
         <h2 class="display" style="font-size: 40px;">Naš Dizajn</h2>
         <div class="design-grid"></div>
     </div>
@@ -750,6 +749,8 @@ upravo ono što ih čini dobrim.</p>
     </div>
 </section>
 
+</main>
+
 <footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-grad"></div>
@@ -757,7 +758,7 @@ upravo ono što ih čini dobrim.</p>
             <div>
                 <img src="../../logo1.png"
                      alt="Slike na Platnu Logo"
-                     style="width:100px;height:auto;display:block;margin-bottom:18px;filter:brightness(0) invert(1);"/>
+                     style="width:100px;height:auto;display:block;margin-bottom:18px;filter:brightness(0) invert(1);" width="511" height="489" loading="lazy" decoding="async"/>
                 <p class="footer-tagline">Pretvaramo vaše zidove u kurirane galerije pomoću premium štampe na platnu.</p>
                 <div class="footer-contact">
                     <a href="tel:+387603558633"><span class="ms">phone</span>+387 603 558 633</a>

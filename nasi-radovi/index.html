@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Naši radovi – galerija canvas slika na platnu | slikenaplatnu.ba</title>
+    <title>Naši radovi – galerija slika na platnu | Sarajevo</title>
     <meta name="description" content="Pogledajte galeriju naših radova – canvas printovi, slike na platnu i personalizovane zidne slike iz Sarajeva. Kvaliteta koja se vidi."/>
     <meta name="robots" content="index, follow"/>
     <link rel="canonical" href="https://slikenaplatnu.ba/nasi-radovi/"/>
@@ -500,7 +500,7 @@
         }
         .coll-tag {
             font-size: 10px; letter-spacing: .12em;
-            text-transform: uppercase; color: rgba(255,255,255,.55);
+            text-transform: uppercase; color: rgba(255,255,255,.80);
             white-space: nowrap; margin-top: 4px;
             opacity: 0; transform: translateX(20px);
             transition: opacity .5s .22s, transform .5s .22s;
@@ -808,23 +808,23 @@
             font-size: 20px; color: #fff; letter-spacing: .02em;
             display: block; margin-bottom: 14px;
         }
-        .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.38); max-width: 240px; }
+        .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.72); max-width: 240px; }
         .footer-contact { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
         .footer-contact a {
             display: flex; align-items: center; gap: 8px;
-            font-size: 14px; color: rgba(255,255,255,.55);
+            font-size: 14px; color: rgba(255,255,255,.80);
             text-decoration: none; transition: color .2s;
         }
         .footer-contact a:hover { color: #fff; }
         .footer-contact .ms { font-size: 18px; color: #FF8F00; }
         .footer-col-title {
             font-size: 10px; letter-spacing: .12em;
-            text-transform: uppercase; color: rgba(255,255,255,.28);
+            text-transform: uppercase; color: rgba(255,255,255,.68);
             display: block; margin-bottom: 24px;
         }
         .footer-links { list-style: none; display: flex; flex-direction: column; gap: 14px; }
         .footer-links a {
-            font-size: 14px; color: rgba(255,255,255,.55);
+            font-size: 14px; color: rgba(255,255,255,.80);
             text-decoration: none; transition: color .2s;
         }
         .footer-links a:hover { color: #fff; }
@@ -833,7 +833,7 @@
             display: flex; justify-content: space-between; align-items: center; gap: 16px;
         }
         .footer-copy {
-            font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.25);
+            font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.65);
         }
         @media(max-width:1024px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
         @media(max-width:768px){
@@ -847,6 +847,31 @@
         /* GSAP nije dostupan ili je JS iskljucen -> prikazi sadrzaj bez animacije */
         .no-gsap .rv { opacity: 1; transform: none; }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://slikenaplatnu.ba/"},
+            {"@type": "ListItem", "position": 2, "name": "Naši radovi", "item": "https://slikenaplatnu.ba/nasi-radovi/"}
+          ]
+        },
+        {
+          "@type": "CollectionPage",
+          "name": "Naši radovi – galerija slika na platnu",
+          "url": "https://slikenaplatnu.ba/nasi-radovi/",
+          "inLanguage": "bs",
+          "mainEntity": {
+            "@type": "ImageGallery",
+            "name": "Galerija canvas slika na platnu – 222 rada u 10 kategorija",
+            "url": "https://slikenaplatnu.ba/nasi-radovi/"
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
 <noscript><style>.rv { opacity: 1 !important; transform: none !important; }</style></noscript>
@@ -859,7 +884,7 @@
                  alt="Slike na Platnu Logo"
                  style="position:absolute;top:0px;left:-6px;width:105px;height:auto;object-fit:contain;transform:rotate(12deg) translateY(8px);z-index:60;transition:transform .5s ease;"
                  onmouseover="this.style.transform='rotate(0deg) translateY(2px) scale(1.05)'"
-                 onmouseout="this.style.transform='rotate(12deg) translateY(8px)'"/>
+                 onmouseout="this.style.transform='rotate(12deg) translateY(8px)'" width="511" height="489" decoding="async"/>
         </a>
 
         <nav class="site-nav">
@@ -923,6 +948,7 @@
 </script>
 
 <!-- ═══════════════════════ HERO ════════════════════════ -->
+<main>
 <section class="hero-section" style="min-height: auto; display: block; padding: 140px 0 48px; text-align: center; background: #F7F2F8;">
     <div class="blobs" aria-hidden="true">
         <div class="b" style="top:20%;left:20%;width:150px;height:150px;background:#1565C0;opacity:.2;filter:blur(15px);"></div>
@@ -931,7 +957,7 @@
     <div class="container" style="position: relative; z-index: 1;">
         <span class="label">Galerija Inspiracija</span>
         <h1 class="display hero-title" style="font-size: clamp(48px, 5vw, 72px); margin-bottom: 24px;">
-            Naši <em class="text-grad">radovi.</em>
+            Galerija slika na platnu – <em class="text-grad">naši radovi.</em>
         </h1>
         <p class="hero-body" style="font-size: 18px; line-height: 1.8; color: var(--mute); max-width: 600px; margin: 0 auto;">
             Zavirite u svijet umjetnosti. Svaka slika koju izradimo je priča za sebe – savršen spoj vaših uspomena i naše posvećenosti detaljima.
@@ -992,9 +1018,9 @@
             align-items: center; justify-content: center;
         }
         .lightbox.open { display: flex; }
-        .lightbox-content { position: relative; max-width: 92vw; max-height: 88vh; }
+        .lightbox-content { position: relative; max-width: 92vw; max-height: 92vh; display: flex; flex-direction: column; align-items: center; }
         .lightbox-content img {
-            max-width: 92vw; max-height: 88vh; object-fit: contain; display: block;
+            max-width: 92vw; max-height: calc(88vh - 150px); object-fit: contain; display: block;
             border-radius: 4px; box-shadow: 0 20px 60px rgba(0,0,0,.5);
         }
         .gal-item.has-mockup img { object-position: center 35%; }
@@ -1010,10 +1036,15 @@
         }
         .lightbox-view button:hover { background: rgba(255,255,255,.18); }
         .lightbox-view button.active { background: #fff; border-color: #fff; color: #0A0A0A; }
-        .lightbox-content img { max-height: calc(88vh - 80px); }
         .lightbox-cap {
             text-align: center; color: rgba(255,255,255,.7); font-size: 13px;
-            margin-top: 14px; letter-spacing: .03em;
+            margin-top: 10px; letter-spacing: .03em;
+        }
+        .lightbox-actions {
+            display: flex; justify-content: center; margin-top: 14px;
+        }
+        .lightbox-order {
+            padding: 12px 24px; font-size: 13px; letter-spacing: .04em;
         }
         .lightbox-close, .lightbox-prev, .lightbox-next {
             position: fixed; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
@@ -1048,9 +1079,9 @@
 
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lbClose"><span class="ms">close</span></button>
-    <button class="lightbox-prev" id="lbPrev"><span class="ms">chevron_left</span></button>
-    <button class="lightbox-next" id="lbNext"><span class="ms">chevron_right</span></button>
+    <button class="lightbox-close" id="lbClose" aria-label="Zatvori prikaz"><span class="ms">close</span></button>
+    <button class="lightbox-prev" id="lbPrev" aria-label="Prethodna slika"><span class="ms">chevron_left</span></button>
+    <button class="lightbox-next" id="lbNext" aria-label="Sljedeća slika"><span class="ms">chevron_right</span></button>
     <div class="lightbox-content">
         <img id="lbImg" src="" alt="">
         <div class="lightbox-view" id="lbView" hidden>
@@ -1058,6 +1089,12 @@
             <button type="button" data-view="original">Original</button>
         </div>
         <div class="lightbox-cap" id="lbCap"></div>
+        <div class="lightbox-actions">
+            <a href="../kreiraj-sliku/" class="btn-grad lightbox-order" id="lbOrder">
+                <span class="ms" style="font-size:18px">photo_camera</span>
+                Naruči ovaj motiv na platnu
+            </a>
+        </div>
     </div>
 </div>
 
@@ -1071,6 +1108,7 @@
             const num = String(i).padStart(2, '0');
             ALL_IMAGES.push({
                 slug: cat.slug,
+                num: num,
                 label: cat.label,
                 thumb: `galerija/${cat.slug}/thumb/${num}.jpg`,
                 full: `galerija/${cat.slug}/full/${num}.jpg`,
@@ -1109,7 +1147,7 @@
         }
         grid.innerHTML = filteredImages.map((im, i) =>
             `<div class="gal-item${im.mockup ? ' has-mockup' : ''}" data-idx="${i}">
-                <img src="${im.mockupThumb || im.thumb}" alt="${im.label}${im.mockup ? ' - slika na zidu' : ''}" loading="lazy">
+                <img src="${im.mockupThumb || im.thumb}" alt="${im.label}${im.mockup ? ' - slika na zidu' : ''}" loading="lazy" decoding="async">
                 <div class="gal-badge">${im.label}</div>
             </div>`
         ).join('');
@@ -1136,6 +1174,7 @@
         document.body.style.overflow = '';
     }
     const lbView = document.getElementById('lbView');
+    const lbOrder = document.getElementById('lbOrder');
     let lbShowWall = true;   // za radove s mockupom prvo prikazi sliku na zidu
 
     function showLbImage() {
@@ -1144,6 +1183,7 @@
         lbImg.src = wall ? im.mockup : im.full;
         lbImg.alt = wall ? `${im.label} - slika na zidu` : im.label;
         lbCap.textContent = `${im.label} - ${lbIndex + 1} / ${filteredImages.length}`;
+        if (lbOrder) lbOrder.href = `../kreiraj-sliku/?rad=${encodeURIComponent(im.slug + '/' + im.num)}`;
         lbView.hidden = !im.mockup;
         lbView.querySelectorAll('button').forEach(b =>
             b.classList.toggle('active', (b.dataset.view === 'zid') === wall));
@@ -1176,6 +1216,8 @@
 </script>
 
 <!-- ═══════════════════════ FOOTER ══════════════════════ -->
+</main>
+
 <footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-grad"></div>
@@ -1183,7 +1225,7 @@
             <div>
                 <img src="../logo1.png"
                      alt="Slike na Platnu Logo"
-                     style="width:100px;height:auto;display:block;margin-bottom:18px;filter:brightness(0) invert(1);"/>
+                     style="width:100px;height:auto;display:block;margin-bottom:18px;filter:brightness(0) invert(1);" width="511" height="489" loading="lazy" decoding="async"/>
                 <p class="footer-tagline">Pretvaramo vaše zidove u kurirane galerije pomoću premium štampe na platnu.</p>
                 <div class="footer-contact">
                     <a href="tel:+387603558633"><span class="ms">phone</span>+387 603 558 633</a>
@@ -1313,7 +1355,8 @@
 
         function placeImg(container, sizePx, opacity, left, top, rotate, clr) {
             const img = document.createElement('img');
-            img.src = 'piant.png';
+            img.src = '../piant.webp';
+            img.loading = 'lazy'; img.decoding = 'async'; img.width = 720; img.height = 480;
             img.style.cssText = `position:absolute;left:${left};top:${top};width:${sizePx}px;height:auto;transform:rotate(${rotate}deg);mix-blend-mode:screen;opacity:${opacity};pointer-events:none;filter:${CLR[clr] || ''};`;
             container.appendChild(img);
         }

@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), timeoutMs);
         try {
-            const res = await fetch('https://api.imgbb.com/1/upload?key=' + IMGBB_KEY, { method: 'POST', body, signal: ctrl.signal });
+            const res = await fetch('https://api.imgbb.com/1/upload?expiration=2592000&key=' + IMGBB_KEY, { method: 'POST', body, signal: ctrl.signal });
             const json = await res.json();
             if (!json.success) throw new Error(json.error?.message || 'ImgBB error');
             return json.data.url;
@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 depth: depthSelect ? depthSelect.options[depthSelect.selectedIndex].text
                                    : 'Bez dodatnog ukrasnog rama',
                 price: priceDisp ? priceDisp.textContent.trim() : '0 KM',
-                gap: gapRange ? gapRange.value + 'px' : 'N/A',
+                gap: (gapRange && gapRange.offsetParent !== null) ? gapRange.value + 'px' : 'N/A',
                 imageUrl: imageUrl,
                 imageQuality: imageQuality,
                 timestamp: new Date().getTime()

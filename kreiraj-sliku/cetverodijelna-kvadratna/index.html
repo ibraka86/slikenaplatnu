@@ -348,7 +348,7 @@
             position: relative;
             overflow: hidden;
             border-radius: 0 0 8px 8px;
-            background-image: url('room_mockup.png');
+            background-image: url('../room-mockup.webp');
             background-size: cover;
             background-position: center;
             border-bottom: 4px solid var(--ink);
@@ -435,21 +435,21 @@
         .footer-grad { height: 2px; background: var(--grad-full); margin-bottom: 72px; }
         .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 72px; }
         .footer-brand-name { display: block; margin-bottom: 14px; }
-        .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.38); max-width: 240px; }
+        .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.72); max-width: 240px; }
         .footer-contact { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
         .footer-contact a {
             display: flex; align-items: center; gap: 8px;
-            font-size: 14px; color: rgba(255,255,255,.55);
+            font-size: 14px; color: rgba(255,255,255,.80);
             text-decoration: none; transition: color .2s;
         }
         .footer-contact a:hover { color: #fff; }
         .footer-contact .ms { font-size: 18px; color: #FF8F00; }
-        .footer-col-title { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.28); display: block; margin-bottom: 24px; }
+        .footer-col-title { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.68); display: block; margin-bottom: 24px; }
         .footer-links { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-        .footer-links a { font-size: 14px; color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+        .footer-links a { font-size: 14px; color: rgba(255,255,255,.80); text-decoration: none; transition: color .2s; }
         .footer-links a:hover { color: #fff; }
         .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-        .footer-copy { font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.25); }
+        .footer-copy { font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.65); }
         @media(max-width:1024px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
         @media(max-width:768px){ .footer-inner { padding: 0 24px; } .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; text-align: center; } }
         
@@ -526,7 +526,7 @@
       "@type": "Product",
       "name": "Četverodijelna kvadratna slika na platnu",
       "description": "Četiri jednaka kvadrata u mreži 2x2 koji zajedno čine jedan veliki kvadrat. Raspored je strog i simetričan, pa djeluje urednije od nepravilnih setova.",
-      "image": "https://slikenaplatnu.ba/og-image.jpg",
+      "image": "https://slikenaplatnu.ba/kreiraj-sliku/cetverodijelna-kvadratna/CETVORODELNA-KVADRATNA-300x229.png",
       "brand": {
         "@type": "Brand",
         "name": "Slike na Platnu"
@@ -535,15 +535,13 @@
       "material": "Canvas platno na drvenom blind ramu",
       "url": "https://slikenaplatnu.ba/kreiraj-sliku/cetverodijelna-kvadratna/",
       "offers": {
-        "@type": "Offer",
-        "url": "https://slikenaplatnu.ba/kreiraj-sliku/cetverodijelna-kvadratna/",
-        "price": "150",
+        "@type": "AggregateOffer",
         "priceCurrency": "BAM",
+        "lowPrice": "120",
+        "highPrice": "235",
+        "offerCount": 4,
         "availability": "https://schema.org/InStock",
-        "itemCondition": "https://schema.org/NewCondition",
-        "seller": {
-          "@id": "https://slikenaplatnu.ba/#organization"
-        }
+        "url": "https://slikenaplatnu.ba/kreiraj-sliku/cetverodijelna-kvadratna/"
       }
     },
     {
@@ -577,7 +575,7 @@
     }
   ]
 }
-    </script>
+</script>
 
 </head>
 <body>
@@ -590,7 +588,7 @@
                  alt="Slike na Platnu Logo"
                  style="position:absolute;top:0px;left:-6px;width:105px;height:auto;object-fit:contain;transform:rotate(12deg) translateY(8px);z-index:60;transition:transform .5s ease;"
                  onmouseover="this.style.transform='rotate(0deg) translateY(2px) scale(1.05)'"
-                 onmouseout="this.style.transform='rotate(12deg) translateY(8px)'"/>
+                 onmouseout="this.style.transform='rotate(12deg) translateY(8px)'" width="511" height="489" decoding="async"/>
         </a>
 
         <nav class="site-nav">
@@ -654,6 +652,7 @@
 </script>
 
 <div class="grad-bar"></div>
+<main>
 
 <!-- ═══════════════════════ PRODUCT ════════════════════════ -->
 <section class="product-section">
@@ -711,11 +710,11 @@
             <div class="controls-area rv">
                 
                 <!-- Hidden file input -->
-                <input type="file" id="imageUpload" style="display: none;" accept="image/*">
+                <input type="file" id="imageUpload" aria-label="Učitaj vlastitu fotografiju" style="display: none;" accept="image/*">
 
                 <div class="options-group">
                     <label class="options-group-title">Ukupna dimenzija (cm)</label>
-                    <select class="select-box" id="sizeSelect">
+                    <select class="select-box" id="sizeSelect" aria-label="Izaberi dimenziju slike">
                         <option value="40" data-price="120">40x40 cm (4 x 20x20 cm)</option>
                         <option value="60" data-price="150" selected>60x60 cm (4 x 30x30 cm)</option>
                         <option value="80" data-price="185">80x80 cm (4 x 40x40 cm)</option>
@@ -732,7 +731,7 @@
                         Razmak između slika na zidu
                         <span id="gapValue" style="color: var(--magenta); font-weight: 500;">12px</span>
                     </label>
-                    <input type="range" id="gapRange" min="2" max="40" value="12" style="width: 100%; accent-color: var(--magenta);">
+                    <input type="range" id="gapRange" aria-label="Razmak između dijelova slike" min="2" max="40" value="12" style="width: 100%; accent-color: var(--magenta);">
                 </div>
 
                 <div class="price-wrap">
@@ -798,6 +797,8 @@ dobro jer linije razmaka presijecaju lice.</p>
     </div>
 </section>
 
+</main>
+
 <footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-grad"></div>
@@ -805,7 +806,7 @@ dobro jer linije razmaka presijecaju lice.</p>
             <div>
                 <img src="../../logo1.png"
                      alt="Slike na Platnu Logo"
-                     style="width:100px;height:auto;display:block;margin-bottom:18px;filter:brightness(0) invert(1);"/>
+                     style="width:100px;height:auto;display:block;margin-bottom:18px;filter:brightness(0) invert(1);" width="511" height="489" loading="lazy" decoding="async"/>
                 <p class="footer-tagline">Pretvaramo vaše zidove u kurirane galerije pomoću premium štampe na platnu.</p>
                 <div class="footer-contact">
                     <a href="tel:+387603558633"><span class="ms">phone</span>+387 603 558 633</a>
@@ -846,7 +847,7 @@ dobro jer linije razmaka presijecaju lice.</p>
 <!-- ── DESIGN MODAL HTML ──────────────── -->
 <div class="design-modal" id="designModal">
     <div class="design-modal-content rv">
-        <button class="close-modal" id="btnCloseModal"><span class="ms" style="font-size:32px;">close</span></button>
+        <button class="close-modal" id="btnCloseModal" aria-label="Zatvori galeriju dizajna"><span class="ms" style="font-size:32px;">close</span></button>
         <h2 class="display" style="font-size: 40px;">Naš Dizajn</h2>
         <p style="color: var(--mute); margin-top: 12px;">Odaberite jedan od naših kuriranih motiva za vašu sliku.</p>
         

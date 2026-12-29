@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="bs">
 <head>
+    <link rel="icon" href="../favicon.png" type="image/png"/>
     <meta name="robots" content="noindex, nofollow"/>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -214,21 +215,21 @@
         .footer-inner { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
         .footer-grad { height: 2px; background: var(--grad-full); margin-bottom: 72px; }
         .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 72px; }
-        .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.38); max-width: 240px; }
+        .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.72); max-width: 240px; }
         .footer-contact { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
         .footer-contact a {
             display: flex; align-items: center; gap: 8px;
-            font-size: 14px; color: rgba(255,255,255,.55);
+            font-size: 14px; color: rgba(255,255,255,.80);
             text-decoration: none; transition: color .2s;
         }
         .footer-contact a:hover { color: #fff; }
         .footer-contact .ms { font-size: 18px; color: #FF8F00; }
-        .footer-col-title { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.28); display: block; margin-bottom: 24px; }
+        .footer-col-title { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.68); display: block; margin-bottom: 24px; }
         .footer-links { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-        .footer-links a { font-size: 14px; color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+        .footer-links a { font-size: 14px; color: rgba(255,255,255,.80); text-decoration: none; transition: color .2s; }
         .footer-links a:hover { color: #fff; }
         .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-        .footer-copy { font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.25); }
+        .footer-copy { font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.65); }
         @media(max-width:1024px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
         @media(max-width:768px){ .footer-inner { padding: 0 24px; } .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; text-align: center; } }
 
@@ -243,7 +244,7 @@
                  alt="Slike na Platnu Logo"
                  style="position:absolute;top:0px;left:-6px;width:105px;height:auto;object-fit:contain;transform:rotate(12deg) translateY(8px);z-index:60;transition:transform .5s ease;"
                  onmouseover="this.style.transform='rotate(0deg) translateY(2px) scale(1.05)'"
-                 onmouseout="this.style.transform='rotate(12deg) translateY(8px)'"/>
+                 onmouseout="this.style.transform='rotate(12deg) translateY(8px)'" width="511" height="489" decoding="async"/>
         </a>
 
         <nav class="site-nav">
@@ -310,7 +311,8 @@
     
     <!-- MAIN CHECKOUT CONTENT -->
     <div id="checkout-main">
-        <div class="checkout-grid">
+        <main>
+<div class="checkout-grid">
             
             <!-- LEFT: FORM -->
             <div class="checkout-card rv">
@@ -328,39 +330,39 @@
 
                     <div class="form-group">
                         <label class="form-label">Ime i Prezime</label>
-                        <input type="text" name="Ime_i_Prezime" class="form-input" placeholder="npr. Marko Marković" required>
+                        <input type="text" id="fld_Ime_i_Prezime" name="Ime_i_Prezime" aria-label="Ime i prezime" class="form-input" placeholder="npr. Marko Marković" required>
                     </div>
 
                     <div class="row-2">
                         <div class="form-group">
                             <label class="form-label">Email adresa</label>
-                            <input type="email" name="Email" class="form-input" placeholder="vas@email.com" required>
+                            <input type="email" id="fld_Email" name="Email" aria-label="Email adresa" class="form-input" placeholder="vas@email.com" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Broj telefona</label>
-                            <input type="tel" name="Telefon" class="form-input" placeholder="06x xxx xxx" required>
+                            <input type="tel" id="fld_Telefon" name="Telefon" aria-label="Broj telefona" class="form-input" placeholder="06x xxx xxx" required>
                         </div>
                     </div>
 
                     <div class="row-2">
                         <div class="form-group">
                             <label class="form-label">Grad</label>
-                            <input type="text" name="Grad" class="form-input" placeholder="npr. Sarajevo" required>
+                            <input type="text" id="fld_Grad" name="Grad" aria-label="Grad" class="form-input" placeholder="npr. Sarajevo" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Poštanski broj</label>
-                            <input type="text" name="Postanski_Broj" class="form-input" placeholder="npr. 71000" required>
+                            <input type="text" id="fld_Postanski_Broj" name="Postanski_Broj" aria-label="Poštanski broj" class="form-input" placeholder="npr. 71000" required>
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label">Adresa i broj</label>
-                        <input type="text" name="Adresa" class="form-input" placeholder="npr. Maršala Tita 123" required>
+                        <input type="text" id="fld_Adresa" name="Adresa" aria-label="Adresa za dostavu" class="form-input" placeholder="npr. Maršala Tita 123" required>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label">Napomena (opcionalno)</label>
-                        <textarea name="Napomena" class="form-input" placeholder="Napišite ako imate posebne želje..."></textarea>
+                        <textarea id="fld_Napomena" name="Napomena" aria-label="Napomena uz narudžbu" class="form-input" placeholder="Napišite ako imate posebne želje..."></textarea>
                     </div>
 
                     <div class="payment-note">
@@ -368,7 +370,8 @@
                         <span><strong>Plaćanje pouzećem:</strong> Narudžbu plaćate kuriru u gotovini prilikom preuzimanja paketa. Nema skrivenih troškova.</span>
                     </div>
 
-                    <button type="submit" class="btn-grad" id="submitBtn">
+                    <p style="font-size:13px;color:var(--mute);margin:0 0 14px;display:flex;align-items:center;gap:8px;"><span class="ms" style="font-size:18px;color:#00838F;">verified_user</span> Besplatna provjera fotografije prije printa · Plaćanje gotovinom pri preuzimanju</p>
+                        <button type="submit" class="btn-grad" id="submitBtn">
                         <span class="ms">verified_user</span>
                         Završi Narudžbu
                     </button>
@@ -426,11 +429,11 @@
             <div class="item-row"><span class="item-label">Proizvod:</span> <span class="item-value">${orderData.product}</span></div>
             <div class="item-row"><span class="item-label">Dimenzija:</span> <span class="item-value">${orderData.size}</span></div>
             <div class="item-row"><span class="item-label">Okvir:</span> <span class="item-value">${orderData.depth}</span></div>
-            <div class="item-row"><span class="item-label">Razmak:</span> <span class="item-value">${orderData.gap}</span></div>
+            ${(orderData.gap && orderData.gap !== 'N/A') ? `<div class="item-row"><span class="item-label">Razmak:</span> <span class="item-value">${orderData.gap}</span></div>` : ''}
             ${(orderData.imageUrl || orderData.designUrl || orderData.image)
                 ? `<div class="item-row"><span class="item-label">Slika:</span> <span class="item-value">${(orderData.imageUrl || orderData.designUrl) ? '<a href="' + (orderData.imageUrl || orderData.designUrl) + '" target="_blank" style="color:var(--magenta);text-decoration:none;">Pogledaj ↗</a>' : 'Učitana ✓'}</span></div>
                    <div style="margin-top:14px;"><img src="${orderData.imageUrl || orderData.designUrl || orderData.image}" alt="Slika narudžbe" style="width:100%;border-radius:6px;display:block;border:1px solid var(--line);"></div>`
-                : `<div class="item-row" style="color:#C62828;">Bez slike</div>`}
+                : `<div class="item-row" style="color:#C62828;flex-direction:column;align-items:flex-start;gap:6px;"><span><strong>Slika nije priložena</strong></span><span style="font-size:13px;color:var(--ink-soft);">Vratite se na <a href="../kreiraj-sliku/" style="color:var(--magenta);">izbor formata</a> ili pošaljite fotografiju na <a href="mailto:info@slikenaplatnu.ba" style="color:var(--cobalt);">info@slikenaplatnu.ba</a>.</span></div>`}
         `;
         const basePrice = parseInt(orderData.price) || 0;
         const totalPrice = basePrice + 11;
@@ -442,7 +445,7 @@
             : orderData.image
                 ? `, Slika: vlastita fotografija (priložena)`
                 : `, Slika: nije dodata`;
-        hiddenOrderDetails.value = `Proizvod: ${orderData.product}, Dimenzija: ${orderData.size}, Okvir: ${orderData.depth}, Razmak: ${orderData.gap}, Dostava: 11 KM${imageNote}`;
+        hiddenOrderDetails.value = `Proizvod: ${orderData.product}, Dimenzija: ${orderData.size}, Okvir: ${orderData.depth}, ${(orderData.gap && orderData.gap !== 'N/A') ? 'Razmak: ' + orderData.gap + ', ' : ''}Dostava: 11 KM${imageNote}`;
         hiddenTotalPrice.value = totalPrice + ' KM (cijena ' + orderData.price + ' + dostava 11 KM)';
 
         // GA4: kupac je stvarno stigao do korpe sa proizvodom u njoj.
@@ -531,6 +534,10 @@
 </script>
 
 
+</main>
+
+</main>
+
 <footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-grad"></div>
@@ -538,7 +545,7 @@
             <div>
                 <img src="../logo1.png"
                      alt="Slike na Platnu Logo"
-                     style="width:100px;height:auto;display:block;margin-bottom:18px;filter:brightness(0) invert(1);"/>
+                     style="width:100px;height:auto;display:block;margin-bottom:18px;filter:brightness(0) invert(1);" width="511" height="489" loading="lazy" decoding="async"/>
                 <p class="footer-tagline">Pretvaramo vaše zidove u kurirane galerije pomoću premium štampe na platnu.</p>
                 <div class="footer-contact">
                     <a href="tel:+387603558633"><span class="ms">phone</span>+387 603 558 633</a>
