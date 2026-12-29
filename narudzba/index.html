@@ -233,6 +233,13 @@
         @media(max-width:1024px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
         @media(max-width:768px){ .footer-inner { padding: 0 24px; } .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; text-align: center; } }
 
+    
+        .site-nav a, .header-cta-btn { white-space: nowrap; }
+        @media(max-width:1100px) and (min-width:769px){
+            .header-inner { gap: 16px; padding: 0 24px; }
+            .site-nav { gap: 18px; }
+            .header-cta-btn { padding: 10px 16px !important; font-size: 12px !important; }
+        }
     </style>
 </head>
 <body>

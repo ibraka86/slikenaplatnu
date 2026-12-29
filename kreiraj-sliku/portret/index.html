@@ -385,6 +385,13 @@
             .side-btn { width: 28px; height: 28px; }
             .side-btn .ms { font-size: 16px; }
         }
+    
+        .site-nav a, .header-cta-btn { white-space: nowrap; }
+        @media(max-width:1100px) and (min-width:769px){
+            .header-inner { gap: 16px; padding: 0 24px; }
+            .site-nav { gap: 18px; }
+            .header-cta-btn { padding: 10px 16px !important; font-size: 12px !important; }
+        }
     </style>
     <script type="application/ld+json">
 {
@@ -417,7 +424,7 @@
       "@type": "Product",
       "name": "Portret na canvas platnu",
       "description": "Uspravni format prati način na koji gledamo čovjeka - odozgo prema dolje. Zato portreti ljudi, pa i životinja, gotovo uvijek bolje izgledaju uspravno nego položeno.",
-      "image": "https://slikenaplatnu.ba/PORTRET-300x229.jpg",
+      "image": "https://slikenaplatnu.ba/images/formati/portret.webp",
       "brand": {
         "@type": "Brand",
         "name": "Slike na Platnu"
@@ -583,14 +590,14 @@
                     </select>
                 </div>
                 <div class="options-group">
-                    <label class="options-group-title" style="font-weight:600; font-size:12px; text-transform:uppercase; margin-bottom:8px; display:block;">Dodatni ukrasni ram</label>
+                    <label class="options-group-title" style="font-weight:600; font-size:12px; text-transform:uppercase; margin-bottom:8px; display:block;">Ukrasni okvir (opcionalno)</label>
                     <select class="select-box" id="depthSelect" aria-label="Izaberi ukrasni ram">
-                        <option value="none" data-frame-opt="0" selected>Bez dodatnog ukrasnog rama (samo standardni drveni ram)</option>
+                        <option value="none" data-frame-opt="0" selected>Standardni drveni blind ram</option>
                         <option value="bijeli" data-frame-opt="1">Bijeli ukrasni ram</option>
                         <option value="crni" data-frame-opt="1">Crni ukrasni ram</option>
                         <option value="zlatni" data-frame-opt="1">Zlatni ukrasni ram</option>
                     </select>
-                    <p class="frame-note frame-blind">Standardni drveni ram je uključen u cijenu.</p>
+                    <p class="frame-note frame-blind">Standardni drveni blind ram je uključen u cijenu.</p>
                     <p id="framePrice" class="frame-note" style="display:none;"></p>
                     <p class="frame-note frame-stock" style="display:none;">Boju dodatnog ukrasnog rama potvrđujemo naknadno, u zavisnosti od zaliha. Javimo vam prije izrade ako odabrana boja nije dostupna.</p>
                 </div>
